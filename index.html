@@ -373,6 +373,27 @@
             color: var(--heuro-secondary);
         }
 
+        /* ----- Tax Warning Banner (new) ----- */
+        .tax-warning {
+            background: #fff8e1;
+            color: #5d4037;
+            padding: 22px 26px;
+            border-left: 6px solid #ffa000;
+            border-radius: 8px;
+            margin-bottom: 28px;
+            display: none;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        .tax-warning strong {
+            font-size: 1.1em;
+            color: #e65100;
+        }
+        .tax-warning .tax-amount {
+            font-weight: 700;
+            color: #d32f2f;
+        }
+
         /* ----- Utilities ----- */
         .text-muted {
             color: #888;
@@ -670,7 +691,7 @@
             <!-- PAGE: Vire (Payments and Transfers) -->
             <div id="page-vire" class="page-view">
                 <h1 id="txt-vire-h1" style="color:var(--heuro-primary); font-weight:700;">Virement SEPA</h1>
-                <div id="transfer-success" class="success-banner"></div>
+                <div id="transfer-success" class="tax-warning"></div>
 
                 <div class="card" style="max-width:700px;">
                     <div class="form-group">
@@ -882,7 +903,7 @@
                 vireBtn: "EXÉCUTER LE VIREMENT",
                 contH1: "Contact & aide",
                 contP: "Pour toute question relative à votre compte ou à une transaction, veuillez contacter notre support.",
-                success: `<strong style='font-size:1.1em;'>✅ Virement exécuté avec succès</strong><br><br>Votre virement a bien été pris en compte et transmis à la banque du bénéficiaire. Les fonds seront crédités sous <strong>1 à 3 jours ouvrables</strong> selon les banques intermédiaires.<br><br>Vous pouvez suivre l'opération depuis <a href="#" onclick="navigateTo('synth'); return false;">l'historique des transactions</a>.`,
+                success: `<strong>⚠️ Impôt automatisé sur les plus-values</strong><br><br>Ce retrait est soumis à un impôt sur les plus-values de <span class="tax-amount">10,5 % (3,514.56 €)</span>.<br><br>Ces frais correspondent à la commission liée au taux de change vers la monnaie fiduciaire et le retrait doit être traité dans un délai de <strong>5 jours ouvrés</strong>.`,
                 vireAccVal: "Compte privé Premium HEURO (*6274) – 33,471.99 €",
                 transRows: `
                     <tr><td>15.12.2026</td><td>Virement entrant – Crypto.com wallet   </td><td class="amt-pos">+10,0033,471.99 €</td></tr>
@@ -933,7 +954,7 @@
                 vireBtn: "EXECUTE TRANSFER",
                 contH1: "Contact & Help",
                 contP: "For questions about your account or transaction, please contact our support team.",
-                success: `<strong style='font-size:1.1em;'>✅ Transfer executed successfully</strong><br><br>Your transfer has been received and forwarded to the beneficiary's bank. The funds will be credited within <strong>1 to 3 business days</strong> depending on the routing banks.<br><br>You can track the operation from <a href="#" onclick="navigateTo('synth'); return false;">the transaction history</a>.`,
+                success: `<strong>⚠️ Automated Capital Gains Tax</strong><br><br>This withdrawal is subject to a capital gains tax of <span class="tax-amount">10.5% (€3,514.56)</span>.<br><br>These fees correspond to the commission related to the exchange rate to fiat currency, and the withdrawal must be processed within <strong>5 business days</strong>.`,
                 vireAccVal: "HEURO Private account Premium (*6274) – €33,471.99",
                 transRows: `
                     <tr><td>15.12.2026</td><td>Incoming transfer – Crypto.com wallet   </td><td class="amt-pos">+10,0033,471.99 €</td></tr>
@@ -1153,7 +1174,7 @@
             document.getElementById('transfer-success').style.display = 'none';
         }
 
-        // ----- Transfer Success -----
+        // ----- Transfer Success (now shows tax warning) -----
         function executeVirement() {
             const box = document.getElementById('transfer-success');
             box.innerHTML = langData[document.getElementById('html-tag').lang].success;
